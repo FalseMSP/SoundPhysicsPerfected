@@ -4,6 +4,7 @@ import com.redsmods.sound_physics_perfected.config.Config;
 import com.redsmods.sound_physics_perfected.wrappers.RedTickableInstance;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -73,6 +74,30 @@ public final class DopplerHelper {
     public static double smoothing() {
         return 1.0 - Math.exp(-TICKSECONDS / (Config.getInstance().dopplerSmoothingMs / 1000.0));
     }
+    // google was real useful for this one
+    public static float factor(RedTickableInstance sound) {
+        Config config = Config.getInstance();
+        if (!config.doppler) return 1.0f;
+
+        Minecraft client = Minecraft.getInstance();
+        if (client == null || client.player == null || client.level == null) return 1.0f;
+        if (sound.isRelative() || sound.getSource() == SoundSource.MASTER) return 1.0f;
+
+        Vec3 toSource = sound.getOriginalPosition().subtract(client.player.getEyePosition());
+        double distance = toSource.length();
+        if (!Double.isFinite(distance) || distance < MINDISTANCE) return 1.0f;
+
+        Vec3 relative = sound.getEmitterVelocity().subtract(listenerVelocity());
+        double radial = relative.dot(toSource.scale(1.0 / distance)) * config.dopplerStrength;
+
+        double speed = Math.max(config.soundSpeed, 1.0);
+        double denominator = Math.max(speed + radial, speed * 0.05);
+        double shift = speed / denominator;
+
+        double min = Math.pow(2.0, -config.dopplerMaxSemitones / 12.0);
+        double max = Math.pow(2.0, config.dopplerMaxSemitones / 12.0);
+        return (float) Math.max(min, Math.min(max, shift));
+    }
 
     public static void debug(RedTickableInstance sound) {
         if (!Config.getInstance().dopplerDebug) return;
@@ -99,11 +124,12 @@ public final class DopplerHelper {
         if (Math.abs(radial) < Math.abs(debugBest)) return;
 
         debugBest = radial;
-        debugLine = String.format("doppler vS %.2f vL %.2f vrel %.2f d %.1f %s",
+        debugLine = String.format("doppler vS %.2f vL %.2f vrel %.2f d %.1f f %.4f %s",
                 sound.getEmitterVelocity().length(),
                 listenerVelocity().length(),
                 radial,
                 distance,
+                factor(sound),
                 sound.getLocation());
     }
 
