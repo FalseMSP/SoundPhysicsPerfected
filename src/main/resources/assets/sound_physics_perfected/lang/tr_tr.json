@@ -11,9 +11,9 @@
         "ticks": "%s tick",
         "steps": "%s adım",
         "rays": "%s ışın",
-        "chunks": "TODO",
-        "semitones": "TODO",
-        "milliseconds": "TODO"
+        "chunks": "%s chunk",
+        "semitones": "%s yarım tonlar",
+        "milliseconds": "%s milisaniye"
       }
     }
   },
@@ -212,16 +212,16 @@
       "voicechatMuffleVolume": "Azaltma Ses Seviyesi",
       "voicechatMuffleVolume.description": "TODO",
 
-      "doppler": "TODO",
-      "doppler.description": "TODO",
-      "dopplerStrength": "TODO",
-      "dopplerStrength.description": "TODO",
-      "dopplerMaxSemitones": "TODO",
-      "dopplerMaxSemitones.description": "TODO",
-      "dopplerSmoothingMs": "TODO",
-      "dopplerSmoothingMs.description": "TODO",
-      "dopplerDebug": "TODO",
-      "dopplerDebug.description": "TODO"
+      "doppler": "Doppler'i Etkinleştir",
+      "doppler.description": "Sizinle ses kaynağı arasındaki göreceli hareketlerden kaynaklanan perdeyi değiştirir\nPERFORMANS ETKİSİ: KÜÇÜK",
+      "dopplerStrength": "Doppler Gücü",
+      "dopplerStrength.description": "Hızın çarpanı ve daha yüksek değer daha abartılı anlamına gelir",
+      "dopplerMaxSemitones": "Maksimum Perde Kayması",
+      "dopplerMaxSemitones.description": "Yarım ton cinsinden maksimum perde kayması",
+      "dopplerSmoothingMs": "Hız Yumuşatma",
+      "dopplerSmoothingMs.description": "Hız yumuşatma süresi, çok yüksek ayarlamayın yoksa gecikme fark edersiniz",
+      "dopplerDebug": "Doppler Hata Ayıklama",
+      "dopplerDebug.description": "Doppler hesaplamalarıyla ilgili hata ayıklama bilgilerini gösterir."
     }
   }
 }
