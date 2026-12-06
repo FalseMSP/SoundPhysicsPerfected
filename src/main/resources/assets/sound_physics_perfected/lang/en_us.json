@@ -220,7 +220,7 @@
       "voicechatMuffleVolume.description": "Makes Volume Lower through walls for Jukeboxes/Players",
 
       "doppler": "Enable Doppler",
-      "doppler.description": "Shifts the pitch from relative motions between you and a sound source",
+      "doppler.description": "Shifts the pitch from relative motions between you and a sound source\\nPERFORMANCE IMPACT: SMALL",
       "dopplerStrength": "Doppler Strength",
       "dopplerStrength.description": "Multiplier of velocity and higher means more exagerated",
       "dopplerMaxSemitones": "Max Pitch Shift",
@@ -228,7 +228,7 @@
       "dopplerSmoothingMs": "Velocity Smoothing",
       "dopplerSmoothingMs.description": "Velocity smoothing time, don't set too high or you'll notice lag",
       "dopplerDebug": "Doppler Debug",
-      "dopplerDebug.description": "shows shit in the action bar TODO TODO"
+      "dopplerDebug.description": "Shows debug information about Doppler calculations"
     }
   }
 }
