@@ -1,5 +1,6 @@
 package com.redsmods.sound_physics_perfected.wrappers;
 
+import com.redsmods.sound_physics_perfected.DopplerHelper;
 import com.redsmods.sound_physics_perfected.RaycastingHelper;
 import com.redsmods.sound_physics_perfected.config.Config;
 import com.redsmods.sound_physics_perfected.config.RedsAttenuationType;
@@ -35,6 +36,8 @@ public class RedTickableInstance implements TickableSoundInstance {
     private final boolean isBlacklisted;
     @Getter private float originalVolume;
     @Getter private Vec3 originalPosition;
+    /** Smoothed velocity of the wrapped emitter, in blocks (metres) per second. */
+    private Vec3 emitterVelocity = Vec3.ZERO;
 
     public RedTickableInstance(ResourceLocation location, Sound sound, SoundSource source, Vec3 position, float volume, float pitch, SoundInstance wrapped, float attenuationMultiplier) {
         this.location = location;
@@ -98,6 +101,13 @@ public class RedTickableInstance implements TickableSoundInstance {
             y += delta.y;
             z += delta.z;
             targetPosition = new Vec3(x,y,z);
+
+            Vec3 instantVelocity = delta.scale(20.0);
+            if (instantVelocity.length() > DopplerHelper.MAXSPEED) {
+                instantVelocity = Vec3.ZERO;
+            }
+            emitterVelocity = emitterVelocity.scale(1.0 - DopplerHelper.SMOOTHING)
+                    .add(instantVelocity.scale(DopplerHelper.SMOOTHING));
         }
     }
 
@@ -200,6 +210,7 @@ public class RedTickableInstance implements TickableSoundInstance {
     }
 
     protected void updatePitch() {
+        DopplerHelper.listenerVelocity();
         pitch = wrapped.getPitch();
     }
 }
