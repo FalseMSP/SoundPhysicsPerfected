@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
+import com.redsmods.sound_physics_perfected.DopplerHelper;
 import com.redsmods.sound_physics_perfected.OpenALEffectsHandler;
 import com.redsmods.sound_physics_perfected.config.Config;
 import de.maxhenkel.voicechat.api.*;
@@ -123,6 +124,10 @@ public class SVC implements VoicechatPlugin {
         VoiceChannelData channelData = audioChannels.computeIfAbsent(channelId, VoiceChannelData::new);
         Vec3 sourcePos = new Vec3(position.getX(), position.getY(), position.getZ());
         channelData.updateSound(openALSource, sourcePos, event.getCategory());
+
+        float factor = DopplerHelper.factor(channelData.getVelocity(), sourcePos);
+        org.lwjgl.openal.AL10.alSourcef(openALSource, org.lwjgl.openal.AL10.AL_PITCH, factor);
+
         applySoundPhysicsEffects(openALSource, sourcePos, channelData);
     }
 
@@ -186,6 +191,10 @@ public class SVC implements VoicechatPlugin {
         private Vec3 lastPosition;
         @Getter
         private String lastCategory;
+        @Getter
+        private Vec3 velocity = Vec3.ZERO;
+        private Vec3 lastVelocityPos;
+        private long lastVelocityTime;
         private long lastUpdateTime;
 
         public VoiceChannelData(UUID channelId) {
@@ -194,6 +203,22 @@ public class SVC implements VoicechatPlugin {
         }
 
         public void updateSound(int source, Vec3 position, String category) {
+            long now = System.nanoTime();
+            if (lastVelocityPos != null) {
+                double dt = (now - lastVelocityTime) / 1e9;
+                if (dt > 0 && dt < 0.5) {
+                    dt = Math.max(dt, 0.01); // we ignore for a bit
+                    Vec3 instant = position.subtract(lastVelocityPos).scale(1.0 / dt);
+                    double speed = instant.length();
+                    if (!Double.isFinite(speed) || speed > DopplerHelper.MAXSPEED) {
+                        instant = Vec3.ZERO;
+                    }
+                    double alpha = DopplerHelper.smoothing(dt);
+                    velocity = velocity.scale(1.0 - alpha).add(instant.scale(alpha));
+                }
+            }
+            lastVelocityPos = position;
+            lastVelocityTime = now;
             this.lastSource = source;
             this.lastPosition = position;
             this.lastCategory = category;
