@@ -36,7 +36,7 @@ public class RedTickableInstance implements TickableSoundInstance {
     private final boolean isBlacklisted;
     @Getter private float originalVolume;
     @Getter private Vec3 originalPosition;
-    /** Smoothed velocity of the wrapped emitter, in blocks (metres) per second. */
+    // Smoothed velocity of the wrapped emitter in blocks per second.
     private Vec3 emitterVelocity = Vec3.ZERO;
     private boolean emitterSampled = false;
 
@@ -61,8 +61,8 @@ public class RedTickableInstance implements TickableSoundInstance {
         if (!(wrapped instanceof TickableSoundInstance)) {
             emitterVelocity = DopplerHelper.emitterSample(location, source, originalPosition);
         }
-        // shift the very first frames too so that we don't have a "diuuuung" instaed of "duuuung" effect
-        // if you know what i mean
+        // Shift the very first frames too so that we don't have a "diuuuung" instaed of "duuuung" effect
+        // If you know what i mean
         this.pitch = pitch * DopplerHelper.factor(this);
     }
 

@@ -31,7 +31,8 @@ public final class DopplerHelper {
     private record EmitterSample(Vec3 pos, long tick) {}
 
     private static long debugTick = Long.MIN_VALUE;
-    private static double debugBest = Double.NEGATIVE_INFINITY;
+    private static long debugShown = Long.MIN_VALUE;
+    private static double debugBest = Double.POSITIVE_INFINITY;
     private static String debugLine;
 
     private DopplerHelper() {
@@ -57,22 +58,23 @@ public final class DopplerHelper {
             return Vec3.ZERO;
         }
 
-        if (now == lastTick) {
+        long elapsedTicks = now - lastTick;
+        if (elapsedTicks == 0) {
             return listenerVelocity;
         }
 
-        if (now - lastTick > 20) {
+        if (elapsedTicks > 20) {
             lastTick = now;
             lastEye = eye;
             listenerVelocity = Vec3.ZERO;
-            return Vec3.ZERO;
+            return listenerVelocity;
         }
 
         double ticks = now - lastTick;
         Vec3 instantVelocity = eye.subtract(lastEye).scale(20.0 / ticks);
         lastTick = now;
         lastEye = eye;
-        // SHIIIIIIIIT
+
         double speed = instantVelocity.length();
         if (!Double.isFinite(speed) || speed > MAXSPEED) {
             instantVelocity = Vec3.ZERO;
@@ -86,8 +88,8 @@ public final class DopplerHelper {
         double ms = Math.max(0, Config.getInstance().dopplerSmoothingMs);
         return 1.0 - Math.exp(-TICKSECONDS / (ms / 1000.0));
     }
-    
-    // non tickable emitters are silly 
+
+    // Non tickable emitters are silly to deal with
     public static Vec3 emitterSample(ResourceLocation location, SoundSource source, Vec3 pos) {
         Minecraft client = Minecraft.getInstance();
         if (client == null || client.level == null || pos == null) return Vec3.ZERO;
@@ -112,7 +114,8 @@ public final class DopplerHelper {
         if (!Double.isFinite(speed) || speed > MAXSPEED) return Vec3.ZERO;
         return velocity;
     }
-    // google was real useful for this one
+
+    // Google was really useful for this function
     public static float factor(RedTickableInstance sound) {
         Config config = Config.getInstance();
         if (!config.doppler) return 1.0f;
@@ -147,23 +150,30 @@ public final class DopplerHelper {
 
         long now = client.level.getGameTime();
         if (now != debugTick) {
-            if (debugLine != null && now % DEBUGTICKS == 0) {
+            if (now < debugTick) {
+                debugShown = Long.MIN_VALUE;
+                debugLine = null;
+            }
+            if (debugLine != null && (debugShown == Long.MIN_VALUE || now - debugShown >= DEBUGTICKS)) {
                 client.player.displayClientMessage(Component.literal(debugLine), true);
+                debugShown = now;
             }
             debugLine = null;
-            debugBest = Double.NEGATIVE_INFINITY;
+            debugBest = Double.POSITIVE_INFINITY;
             debugTick = now;
         }
+
+        if (sound.isRelative() || sound.getSource() == SoundSource.MASTER) return;
 
         Vec3 toSource = sound.getOriginalPosition().subtract(client.player.getEyePosition());
         double distance = toSource.length();
         if (!Double.isFinite(distance) || distance < MINDISTANCE) return;
+        if (distance >= debugBest) return;
 
         Vec3 relative = sound.getEmitterVelocity().subtract(listenerVelocity());
         double radial = relative.dot(toSource.scale(1.0 / distance));
-        if (Math.abs(radial) < Math.abs(debugBest)) return;
 
-        debugBest = radial;
+        debugBest = distance;
         debugLine = String.format("doppler vS %.2f vL %.2f vrel %.2f d %.1f f %.4f %s",
                 sound.getEmitterVelocity().length(),
                 listenerVelocity().length(),
