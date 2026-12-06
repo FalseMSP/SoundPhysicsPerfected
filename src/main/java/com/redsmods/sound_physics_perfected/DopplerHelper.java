@@ -85,8 +85,13 @@ public final class DopplerHelper {
     }
 
     public static double smoothing() {
+        return smoothing(TICKSECONDS);
+    }
+
+    public static double smoothing(double dt) {
         double ms = Math.max(0, Config.getInstance().dopplerSmoothingMs);
-        return 1.0 - Math.exp(-TICKSECONDS / (ms / 1000.0));
+        if (ms <= 0) return 1.0;
+        return 1.0 - Math.exp(-dt / (ms / 1000.0));
     }
 
     // Non tickable emitters are silly to deal with
@@ -117,24 +122,33 @@ public final class DopplerHelper {
 
     // Google was really useful for this function
     public static float factor(RedTickableInstance sound) {
+        if (!Config.getInstance().doppler) return 1.0f;
+        if (sound.isRelative() || sound.getSource() == SoundSource.MASTER) return 1.0f;
+        return factor(sound.getEmitterVelocity(), sound.getOriginalPosition());
+    }
+
+    public static float factor(Vec3 emitterVelocity, Vec3 sourcePos) {
         Config config = Config.getInstance();
         if (!config.doppler) return 1.0f;
 
         Minecraft client = Minecraft.getInstance();
         if (client == null || client.player == null || client.level == null) return 1.0f;
-        if (sound.isRelative() || sound.getSource() == SoundSource.MASTER) return 1.0f;
+        if (emitterVelocity == null || sourcePos == null) return 1.0f;
 
-        Vec3 toSource = sound.getOriginalPosition().subtract(client.player.getEyePosition());
+        Vec3 toSource = sourcePos.subtract(client.player.getEyePosition());
         double distance = toSource.length();
         if (!Double.isFinite(distance) || distance < MINDISTANCE) return 1.0f;
 
-        Vec3 relative = sound.getEmitterVelocity().subtract(listenerVelocity());
-        double radial = relative.dot(toSource.scale(1.0 / distance)) * Math.max(0.0, config.dopplerStrength);
-        if (!Double.isFinite(radial)) return 1.0f;
+        Vec3 direction = toSource.scale(1.0 / distance);
+        double strength = Math.max(0.0, config.dopplerStrength);
+        double vListener = listenerVelocity().dot(direction) * strength;
+        double vSource = emitterVelocity.dot(direction) * strength;
+        if (!Double.isFinite(vListener) || !Double.isFinite(vSource)) return 1.0f;
 
         double speed = Math.max(config.soundSpeed, 1.0);
-        double denominator = Math.max(speed + radial, speed * 0.05);
-        double shift = speed / denominator;
+        double numerator = Math.max(speed + vListener, speed * 0.05);
+        double denominator = Math.max(speed + vSource, speed * 0.05);
+        double shift = numerator / denominator;
 
         double semitones = Math.max(0.0, config.dopplerMaxSemitones);
         double min = Math.pow(2.0, -semitones / 12.0);
