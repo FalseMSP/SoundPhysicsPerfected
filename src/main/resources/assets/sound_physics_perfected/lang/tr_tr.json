@@ -41,7 +41,8 @@
         "general": "Genel Ayarlar",
         "general.group": {
           "main": "Ana",
-          "permeation": "Geçiş"
+          "permeation": "Geçiş",
+          "doppler": "TODO"
         },
         "reverb_tuning": "Yankı Ayarları",
         "reverb_tuning.group": {
@@ -68,10 +69,6 @@
         "blacklist": "Kara Liste",
         "blacklist.group": {
           "main": "Ana"
-        },
-        "doppler": "TODO",
-        "doppler.group": {
-          "main": "TODO"
         }
       },
       "raysCast": "Işın Sayısı",

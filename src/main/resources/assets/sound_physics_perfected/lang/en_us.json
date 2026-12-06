@@ -44,7 +44,8 @@
         "general": "General Settings",
         "general.group": {
           "main": "Main",
-          "permeation": "Permeation"
+          "permeation": "Permeation",
+          "doppler": "Doppler"
         },
         "reverb_tuning": "Reverb Config",
         "reverb_tuning.group": {
