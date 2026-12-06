@@ -106,8 +106,8 @@ public class RedTickableInstance implements TickableSoundInstance {
             if (instantVelocity.length() > DopplerHelper.MAXSPEED) {
                 instantVelocity = Vec3.ZERO;
             }
-            emitterVelocity = emitterVelocity.scale(1.0 - DopplerHelper.SMOOTHING)
-                    .add(instantVelocity.scale(DopplerHelper.SMOOTHING));
+            emitterVelocity = emitterVelocity.scale(1.0 - DopplerHelper.smoothing())
+                    .add(instantVelocity.scale(DopplerHelper.smoothing()));
         }
     }
 
@@ -211,6 +211,7 @@ public class RedTickableInstance implements TickableSoundInstance {
 
     protected void updatePitch() {
         DopplerHelper.listenerVelocity();
+        DopplerHelper.debug(this);
         pitch = wrapped.getPitch();
     }
 }
