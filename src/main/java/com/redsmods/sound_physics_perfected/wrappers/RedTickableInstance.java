@@ -210,8 +210,7 @@ public class RedTickableInstance implements TickableSoundInstance {
     }
 
     protected void updatePitch() {
-        DopplerHelper.listenerVelocity();
+        pitch = wrapped.getPitch() * DopplerHelper.factor(this);
         DopplerHelper.debug(this);
-        pitch = wrapped.getPitch();
     }
 }
