@@ -437,7 +437,7 @@ public class Config {
     @SerialEntry public boolean doppler = true;
 
     @AutoGen(category = "general", group = "doppler")
-    @FloatSlider(min = 0, max = 3, step = 0.05f)
+    @FloatSlider(min = 0, max = 10, step = 0.05f)
     @FormatTranslation("sound_physics_perfected.config.unit.multiplier")
     @CustomDescription("yacl3.config.sound_physics_perfected:config.dopplerStrength.description")
     @SerialEntry public float dopplerStrength = 1.0f;
