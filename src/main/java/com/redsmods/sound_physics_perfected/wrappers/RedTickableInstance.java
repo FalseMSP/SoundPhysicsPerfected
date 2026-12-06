@@ -38,6 +38,7 @@ public class RedTickableInstance implements TickableSoundInstance {
     @Getter private Vec3 originalPosition;
     /** Smoothed velocity of the wrapped emitter, in blocks (metres) per second. */
     private Vec3 emitterVelocity = Vec3.ZERO;
+    private boolean emitterSampled = false;
 
     public RedTickableInstance(ResourceLocation location, Sound sound, SoundSource source, Vec3 position, float volume, float pitch, SoundInstance wrapped, float attenuationMultiplier) {
         this.location = location;
@@ -57,6 +58,12 @@ public class RedTickableInstance implements TickableSoundInstance {
         originalVolume = wrapped.getVolume();
         originalPosition = new Vec3(wrapped.getX(),wrapped.getY(),wrapped.getZ());
         this.attenuationMultiplier = attenuationMultiplier;
+        if (!(wrapped instanceof TickableSoundInstance)) {
+            emitterVelocity = DopplerHelper.emitterSample(location, source, originalPosition);
+        }
+        // shift the very first frames too so that we don't have a "diuuuung" instaed of "duuuung" effect
+        // if you know what i mean
+        this.pitch = pitch * DopplerHelper.factor(this);
     }
 
     public boolean isStopped() {
@@ -103,11 +110,18 @@ public class RedTickableInstance implements TickableSoundInstance {
             targetPosition = new Vec3(x,y,z);
 
             Vec3 instantVelocity = delta.scale(20.0);
-            if (instantVelocity.length() > DopplerHelper.MAXSPEED) {
+            double speed = instantVelocity.length();
+            if (!Double.isFinite(speed) || speed > DopplerHelper.MAXSPEED) {
                 instantVelocity = Vec3.ZERO;
             }
-            emitterVelocity = emitterVelocity.scale(1.0 - DopplerHelper.smoothing())
-                    .add(instantVelocity.scale(DopplerHelper.smoothing()));
+            if (!emitterSampled) {
+                // seed the first sample so pitch does not start from 1.0 initially
+                emitterVelocity = instantVelocity;
+                emitterSampled = true;
+            } else {
+                emitterVelocity = emitterVelocity.scale(1.0 - DopplerHelper.smoothing())
+                        .add(instantVelocity.scale(DopplerHelper.smoothing()));
+            }
         }
     }
 
