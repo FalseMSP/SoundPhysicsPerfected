@@ -71,10 +71,6 @@
         "blacklist": "Blacklist",
         "blacklist.group": {
           "main": "Main"
-        },
-        "doppler": "Doppler",
-        "doppler.group": {
-          "main": "Main"
         }
       },
       "raysCast": "Rays Cast",

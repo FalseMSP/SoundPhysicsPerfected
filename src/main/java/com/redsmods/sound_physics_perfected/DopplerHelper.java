@@ -11,6 +11,7 @@ import net.minecraft.world.phys.Vec3;
 public final class DopplerHelper {
     public static final double TICKSECONDS = 1.0 / 20.0;
     public static final double MAXSPEED = 200.0; // in m/s
+    public static final double MINDISTANCE = 1.0; // in m
     private static final int DEBUGTICKS = 5;
 
     private static Level lastLevel;
