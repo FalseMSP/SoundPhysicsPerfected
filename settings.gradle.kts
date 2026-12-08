@@ -23,12 +23,13 @@ stonecutter {
 	create(rootProject) {
 		fun mc(mcVersion: String, loaders: Iterable<String>) {
 			for (loader in loaders) {
-				vers("$mcVersion-$loader", mcVersion)
+				version("$mcVersion-$loader", mcVersion)
 			}
 		}
 
 		mc("26.1", listOf("fabric"))
 		mc("26.3", listOf("fabric"))
+		mc("26.4", listOf("fabric"))
 
 		vcsVersion = "26.1-fabric"
 	}

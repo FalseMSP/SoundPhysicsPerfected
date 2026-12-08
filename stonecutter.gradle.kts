@@ -5,7 +5,7 @@ plugins {
     alias(libs.plugins.publishing)
 }
 
-stonecutter active "26.1-fabric" /* [SC] DO NOT EDIT */
+stonecutter active "26.4-fabric" /* [SC] DO NOT EDIT */
 
 stonecutter tasks {
     val ordering = Comparator
