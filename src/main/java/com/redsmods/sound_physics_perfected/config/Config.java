@@ -429,4 +429,33 @@ public class Config {
     @Boolean(formatter = Boolean.Formatter.ON_OFF, colored = true)
     @CustomDescription("yacl3.config.sound_physics_perfected:config.voicechatMuffleVolume.description")
     @SerialEntry public boolean voicechatMuffleVolume = true;
+
+    // Doppler things
+    @AutoGen(category = "general", group = "doppler")
+    @Boolean(formatter = Boolean.Formatter.ON_OFF, colored = true)
+    @CustomDescription("yacl3.config.sound_physics_perfected:config.doppler.description")
+    @SerialEntry public boolean doppler = true;
+
+    @AutoGen(category = "general", group = "doppler")
+    @FloatSlider(min = 0, max = 10, step = 0.05f)
+    @FormatTranslation("sound_physics_perfected.config.unit.multiplier")
+    @CustomDescription("yacl3.config.sound_physics_perfected:config.dopplerStrength.description")
+    @SerialEntry public float dopplerStrength = 1.0f;
+
+    @AutoGen(category = "general", group = "doppler")
+    @FloatSlider(min = 0, max = 24, step = 1f)
+    @FormatTranslation("sound_physics_perfected.config.unit.semitones")
+    @CustomDescription("yacl3.config.sound_physics_perfected:config.dopplerMaxSemitones.description")
+    @SerialEntry public float dopplerMaxSemitones = 12f;
+
+    @AutoGen(category = "general", group = "doppler")
+    @IntSlider(min = 0, max = 500, step = 10)
+    @FormatTranslation("sound_physics_perfected.config.unit.milliseconds")
+    @CustomDescription("yacl3.config.sound_physics_perfected:config.dopplerSmoothingMs.description")
+    @SerialEntry public int dopplerSmoothingMs = 100;
+
+    @AutoGen(category = "general", group = "doppler")
+    @Boolean(formatter = Boolean.Formatter.ON_OFF, colored = true)
+    @CustomDescription("yacl3.config.sound_physics_perfected:config.dopplerDebug.description")
+    @SerialEntry public boolean dopplerDebug = false;
 }

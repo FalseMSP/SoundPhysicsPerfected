@@ -14,7 +14,9 @@
         "ticks": "%s ticks",
         "steps": "%s steps",
         "rays": "%s rays",
-        "chunks": "%s chunks"
+        "chunks": "%s chunks",
+        "semitones": "%s st",
+        "milliseconds": "%s ms"
       }
     }
   },
@@ -42,7 +44,8 @@
         "general": "General Settings",
         "general.group": {
           "main": "Main",
-          "permeation": "Permeation"
+          "permeation": "Permeation",
+          "doppler": "Doppler"
         },
         "reverb_tuning": "Reverb Config",
         "reverb_tuning.group": {
@@ -214,7 +217,18 @@
       "voicechatMuffle": "Muffle",
       "voicechatMuffle.description": "Muffle for Voicechat",
       "voicechatMuffleVolume": "Muffle Volume decrement",
-      "voicechatMuffleVolume.description": "Makes Volume Lower through walls for Jukeboxes/Players"
+      "voicechatMuffleVolume.description": "Makes Volume Lower through walls for Jukeboxes/Players",
+
+      "doppler": "Enable Doppler",
+      "doppler.description": "Shifts the pitch from relative motions between you and a sound source\\nPERFORMANCE IMPACT: SMALL",
+      "dopplerStrength": "Doppler Strength",
+      "dopplerStrength.description": "Multiplier of velocity and higher means more exagerated",
+      "dopplerMaxSemitones": "Max Pitch Shift",
+      "dopplerMaxSemitones.description": "The maximum pitch shift in semitones",
+      "dopplerSmoothingMs": "Velocity Smoothing",
+      "dopplerSmoothingMs.description": "Velocity smoothing time, don't set too high or you'll notice lag",
+      "dopplerDebug": "Doppler Debug",
+      "dopplerDebug.description": "Shows debug information about Doppler calculations"
     }
   }
 }

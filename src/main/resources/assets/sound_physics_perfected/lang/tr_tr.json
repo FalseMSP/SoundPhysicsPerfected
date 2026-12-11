@@ -11,7 +11,9 @@
         "ticks": "%s tick",
         "steps": "%s adım",
         "rays": "%s ışın",
-        "chunks": "%s chunk"
+        "chunks": "%s chunk",
+        "semitones": "%s yarım tonlar",
+        "milliseconds": "%s milisaniye"
       }
     }
   },
@@ -39,7 +41,8 @@
         "general": "Genel Ayarlar",
         "general.group": {
           "main": "Ana",
-          "permeation": "Geçiş"
+          "permeation": "Geçiş",
+          "doppler": "TODO"
         },
         "reverb_tuning": "Yankı Ayarları",
         "reverb_tuning.group": {
@@ -207,7 +210,18 @@
       "voicechatMuffle": "Azaltma",
       "voicechatMuffle.description": "Sesli sohbet için ses azaltma",
       "voicechatMuffleVolume": "Azaltma Ses Seviyesi",
-      "voicechatMuffleVolume.description": "Jukebox/Player seslerinin duvarlardan geçerken sesini azaltır"
+      "voicechatMuffleVolume.description": "TODO",
+
+      "doppler": "Doppler'i Etkinleştir",
+      "doppler.description": "Sizinle ses kaynağı arasındaki göreceli hareketlerden kaynaklanan perdeyi değiştirir\nPERFORMANS ETKİSİ: KÜÇÜK",
+      "dopplerStrength": "Doppler Gücü",
+      "dopplerStrength.description": "Hızın çarpanı ve daha yüksek değer daha abartılı anlamına gelir",
+      "dopplerMaxSemitones": "Maksimum Perde Kayması",
+      "dopplerMaxSemitones.description": "Yarım ton cinsinden maksimum perde kayması",
+      "dopplerSmoothingMs": "Hız Yumuşatma",
+      "dopplerSmoothingMs.description": "Hız yumuşatma süresi, çok yüksek ayarlamayın yoksa gecikme fark edersiniz",
+      "dopplerDebug": "Doppler Hata Ayıklama",
+      "dopplerDebug.description": "Doppler hesaplamalarıyla ilgili hata ayıklama bilgilerini gösterir."
     }
   }
 }

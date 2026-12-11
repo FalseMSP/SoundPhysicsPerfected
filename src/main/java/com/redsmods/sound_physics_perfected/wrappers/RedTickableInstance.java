@@ -1,5 +1,6 @@
 package com.redsmods.sound_physics_perfected.wrappers;
 
+import com.redsmods.sound_physics_perfected.DopplerHelper;
 import com.redsmods.sound_physics_perfected.RaycastingHelper;
 import com.redsmods.sound_physics_perfected.config.Config;
 import com.redsmods.sound_physics_perfected.config.RedsAttenuationType;
@@ -35,6 +36,9 @@ public class RedTickableInstance implements TickableSoundInstance {
     private final boolean isBlacklisted;
     @Getter private float originalVolume;
     @Getter private Vec3 originalPosition;
+    // Smoothed velocity of the wrapped emitter in blocks per second.
+    private Vec3 emitterVelocity = Vec3.ZERO;
+    private boolean emitterSampled = false;
 
     public RedTickableInstance(Identifier location, Sound sound, SoundSource source, Vec3 position, float volume, float pitch, SoundInstance wrapped, float attenuationMultiplier) {
         this.location = location;
@@ -54,6 +58,12 @@ public class RedTickableInstance implements TickableSoundInstance {
         originalVolume = wrapped.getVolume();
         originalPosition = new Vec3(wrapped.getX(),wrapped.getY(),wrapped.getZ());
         this.attenuationMultiplier = attenuationMultiplier;
+        if (!(wrapped instanceof TickableSoundInstance)) {
+            emitterVelocity = DopplerHelper.emitterSample(location, source, originalPosition);
+        }
+        // Shift the very first frames too so that we don't have a "diuuuung" instaed of "duuuung" effect
+        // If you know what i mean
+        this.pitch = pitch * DopplerHelper.factor(this);
     }
 
     public boolean isStopped() {
@@ -98,6 +108,20 @@ public class RedTickableInstance implements TickableSoundInstance {
             y += delta.y;
             z += delta.z;
             targetPosition = new Vec3(x,y,z);
+
+            Vec3 instantVelocity = delta.scale(20.0);
+            double speed = instantVelocity.length();
+            if (!Double.isFinite(speed) || speed > DopplerHelper.MAXSPEED) {
+                instantVelocity = Vec3.ZERO;
+            }
+            if (!emitterSampled) {
+                // seed the first sample so pitch does not start from 1.0 initially
+                emitterVelocity = instantVelocity;
+                emitterSampled = true;
+            } else {
+                emitterVelocity = emitterVelocity.scale(1.0 - DopplerHelper.smoothing())
+                        .add(instantVelocity.scale(DopplerHelper.smoothing()));
+            }
         }
     }
 
@@ -200,6 +224,7 @@ public class RedTickableInstance implements TickableSoundInstance {
     }
 
     protected void updatePitch() {
-        pitch = wrapped.getPitch();
+        pitch = wrapped.getPitch() * DopplerHelper.factor(this);
+        DopplerHelper.debug(this);
     }
 }

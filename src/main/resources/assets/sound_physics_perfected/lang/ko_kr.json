@@ -11,6 +11,8 @@
   "sound_physics_perfected.config.unit.steps": "%s 단계",
   "sound_physics_perfected.config.unit.rays": "%s 음선",
   "sound_physics_perfected.config.unit.chunks": "%s 청크",
+  "sound_physics_perfected.config.unit.semitones": "%s 세미톤",
+  "sound_physics_perfected.config.unit.milliseconds": "%s 밀리초",
   "yacl3.config.enum.RedsAttenuationType.inverse_square": "역제곱",
   "yacl3.config.enum.RedsAttenuationType.linear": "선형",
   "yacl3.config.enum.RedsAttenuationType.vercidium_linear": "Vercidium 방식 선형",
@@ -24,6 +26,7 @@
   "yacl3.config.sound_physics_perfected:config.category.general": "일반 설정",
   "yacl3.config.sound_physics_perfected:config.category.general.group.main": "메인",
   "yacl3.config.sound_physics_perfected:config.category.general.group.permeation": "투과",
+  "yacl3.config.sound_physics_perfected:config.category.general.group.doppler": "도플러",
   "yacl3.config.sound_physics_perfected:config.category.reverb_tuning": "잔향(리버브) 설정",
   "yacl3.config.sound_physics_perfected:config.category.reverb_tuning.group.main": "메인",
   "yacl3.config.sound_physics_perfected:config.category.reverb_tuning.group.global": "전역",
@@ -181,5 +184,15 @@
   "yacl3.config.sound_physics_perfected:config.voicechatMuffle": "먹먹함(머플)",
   "yacl3.config.sound_physics_perfected:config.voicechatMuffle.description": "보이스 채팅에 먹먹한 효과를 활성화합니다.",
   "yacl3.config.sound_physics_perfected:config.voicechatMuffleVolume": "투과 음량 감소",
-  "yacl3.config.sound_physics_perfected:config.voicechatMuffleVolume.description": "주크박스나 다른 플레이어의 소리가 벽을 통과할 때 음량을 낮춥니다."
+  "yacl3.config.sound_physics_perfected:config.voicechatMuffleVolume.description": "주크박스나 다른 플레이어의 소리가 벽을 통과할 때 음량을 낮춥니다.",
+  "yacl3.config.sound_physics_perfected:config.doppler": "도플러 활성화",
+  "yacl3.config.sound_physics_perfected:config.doppler.description": "소리와 사용자 사이의 상대적인 움직임에 따라 음높이를 변화시킵니다.\n성능 영향: 작음",
+  "yacl3.config.sound_physics_perfected:config.dopplerStrength": "도플러 강도",
+  "yacl3.config.sound_physics_perfected:config.dopplerStrength.description": "속도의 배수와 그 이상의 값은 더욱 과장된 효과를 의미합니다.",
+  "yacl3.config.sound_physics_perfected:config.dopplerMaxSemitones": "최대 피치 시프트",
+  "yacl3.config.sound_physics_perfected:config.dopplerMaxSemitones.description": "반음 단위의 최대 음높이 변화",
+  "yacl3.config.sound_physics_perfected:config.dopplerSmoothingMs": "속도 평활화",
+  "yacl3.config.sound_physics_perfected:config.dopplerSmoothingMs.description": "속도 평활화 시간입니다. 너무 높게 설정하면 지연 현상이 발생할 수 있습니다.",
+  "yacl3.config.sound_physics_perfected:config.dopplerDebug": "도플러 디버그",
+  "yacl3.config.sound_physics_perfected:config.dopplerDebug.description": "도플러 계산에 대한 디버그 정보를 표시합니다."
 }
