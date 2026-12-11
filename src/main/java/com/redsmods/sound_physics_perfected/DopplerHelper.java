@@ -4,7 +4,7 @@ import com.redsmods.sound_physics_perfected.config.Config;
 import com.redsmods.sound_physics_perfected.wrappers.RedTickableInstance;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -95,7 +95,7 @@ public final class DopplerHelper {
     }
 
     // Non tickable emitters are silly to deal with
-    public static Vec3 emitterSample(ResourceLocation location, SoundSource source, Vec3 pos) {
+    public static Vec3 emitterSample(Identifier location, SoundSource source, Vec3 pos) {
         Minecraft client = Minecraft.getInstance();
         if (client == null || client.level == null || pos == null) return Vec3.ZERO;
 
@@ -123,7 +123,7 @@ public final class DopplerHelper {
     // Google was really useful for this function
     public static float factor(RedTickableInstance sound) {
         if (!Config.getInstance().doppler) return 1.0f;
-        if (sound.isRelative() || sound.getSource() == SoundSource.MASTER) return 1.0f;
+        if (sound.isRelative() || sound.getWrapped().getSource() == SoundSource.MASTER) return 1.0f;
         return factor(sound.getEmitterVelocity(), sound.getOriginalPosition());
     }
 
@@ -169,7 +169,7 @@ public final class DopplerHelper {
                 debugLine = null;
             }
             if (debugLine != null && (debugShown == Long.MIN_VALUE || now - debugShown >= DEBUGTICKS)) {
-                client.player.displayClientMessage(Component.literal(debugLine), true);
+                client.player.sendOverlayMessage(Component.literal(debugLine));
                 debugShown = now;
             }
             debugLine = null;
@@ -177,7 +177,7 @@ public final class DopplerHelper {
             debugTick = now;
         }
 
-        if (sound.isRelative() || sound.getSource() == SoundSource.MASTER) return;
+        if (sound.isRelative() || sound.getWrapped().getSource() == SoundSource.MASTER) return;
 
         Vec3 toSource = sound.getOriginalPosition().subtract(client.player.getEyePosition());
         double distance = toSource.length();
